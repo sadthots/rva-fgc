@@ -70,6 +70,10 @@ export const firstTimerGuide: GuideItem[] = [
     description: "Bring your controller and any adapters you need. We sometimes have extras, but they aren't guaranteed.",
   },
   {
+    title: "Hygiene at events",
+    description: "Things can get hot at events! Shower the night before or day of, and use deodorant or antiperspirant when you can. It doesn't replace a shower. Nobody wants the awkward conversation, but venues may ask you to leave over hygiene concerns.",
+  },
+  {
     title: "Find an event",
     description: "Check the events calendar for upcoming meetups and tournament details.",
     link: { label: "View events", href: "#events" },
@@ -79,8 +83,9 @@ export const firstTimerGuide: GuideItem[] = [
     description: "If an event has a tournament link, follow it to check registration and bracket details.",
   },
   {
-    title: "Come as you are",
-    description: "Bring a good attitude, and be respectful of other players and their gear.",
+    title: "Respect everyone",
+    description: "Talking smack and getting hyped is totally okay! Harassment and hate speech, including based on race or LGBTQ+ identity, aren't welcome in person or online. Keep social media drama out of Discord, and respect other players and their gear.",
+    link: { label: "Read the FGC Code of Conduct", href: "https://fgcoc.com/" },
   },
   {
     title: "Ask the community",
