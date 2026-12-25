@@ -1,12 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentType } from "react";
+import { Community } from "./components/Community";
 import { Events } from "./components/Events";
 import { Hero } from "./components/Hero";
-import { KnuckleDivider } from "./components/KnuckleDivider";
 import { Resources } from "./components/Resources";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteNav } from "./components/SiteNav";
-import { Socials } from "./components/Socials";
 import { homeLink, navigationLinks } from "./data/site";
 import type { NavigationHref } from "./data/site";
 
@@ -15,10 +14,11 @@ const views: Record<NavigationHref, ComponentType> = {
   "#top": Hero,
   "#events": Events,
   "#resources": Resources,
-  "#socials": Socials,
+  "#community": Community,
 };
 
 function currentView(): NavigationHref {
+  if (window.location.hash === "#socials") return "#community";
   return viewOrder.find((href) => href === window.location.hash) ?? homeLink.href;
 }
 
@@ -66,9 +66,6 @@ function App() {
         </span>
         <div className={slideClass} key={view.href}>
           <View />
-          <div className="py-8">
-            <KnuckleDivider />
-          </div>
         </div>
       </main>
       <SiteFooter />

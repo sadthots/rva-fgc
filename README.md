@@ -35,5 +35,8 @@ Actions can be delayed and are disabled after 60 days without activity in a publ
 repository. If a sync fails, the workflow fails and the previously deployed site
 remains online with its last update time shown.
 
-The logo, Events, Resources, and Socials navigation open separate views. Their
-URLs use `#top`, `#events`, `#resources`, and `#socials`, respectively.
+The logo, Events, Resources, and Community navigation open separate views. Their
+URLs use `#top`, `#events`, `#resources`, and `#community`, respectively. Existing
+`#socials` links open the Community view. Social links appear in the footer when
+their URLs are configured. The Community results, leaderboard, and media sections
+are placeholders; no tournament API is connected yet.

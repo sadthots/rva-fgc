@@ -1,7 +1,7 @@
 export const siteName = "RVA FGC";
 export const logoPath = `${import.meta.env.BASE_URL}hirezFGClogo.PNG`;
 
-export type NavigationHref = "#top" | "#events" | "#resources" | "#socials";
+export type NavigationHref = "#top" | "#events" | "#resources" | "#community";
 
 export interface NavigationLink {
   label: string;
@@ -16,7 +16,7 @@ export const homeLink: NavigationLink = {
 export const navigationLinks: NavigationLink[] = [
   { label: "Events", href: "#events" },
   { label: "Resources", href: "#resources" },
-  { label: "Socials", href: "#socials" },
+  { label: "Community", href: "#community" },
 ];
 
 export interface SocialLink {

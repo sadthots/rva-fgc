@@ -33,7 +33,7 @@ export function Hero() {
               className="font-display text-[clamp(2.5rem,6vw,5.75rem)] leading-[1.05] tracking-tight text-paper"
               id="hero-heading"
             >
-              Richmond&apos;s fighting game community.
+              Richmond&apos;s Fighting Game Community.
             </h1>
             <p className="mt-6 max-w-xl font-mono text-base leading-relaxed text-paper sm:text-lg">
               Weekly events for players of all skill levels.
@@ -68,11 +68,6 @@ export function Hero() {
               </p>
             )}
           </div>
-        </div>
-
-        <div aria-hidden="true" className="mt-14 flex gap-6 md:mt-20">
-          <span className="h-1 w-2/3 bg-paper" />
-          <span className="h-1 flex-1 bg-paper" />
         </div>
       </div>
     </section>
