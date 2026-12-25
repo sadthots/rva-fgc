@@ -1,7 +1,4 @@
-import { resourceCategories, resources } from "../data/site";
-
-const resourceStyles =
-  "block min-h-11 py-5 text-paper transition-colors duration-150";
+import { firstTimerGuide } from "../data/site";
 
 export function Resources() {
   return (
@@ -13,55 +10,36 @@ export function Resources() {
       <h2 className="font-display text-4xl uppercase sm:text-5xl" id="resources-heading">
         Resources
       </h2>
-      <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-12">
-        {resourceCategories.map((category) => {
-          const categoryResources = resources.filter((resource) => resource.category === category);
-
-          return (
-            <div key={category}>
-              <h3 className="border-b-2 border-paper pb-3 font-mono text-sm font-bold uppercase">
-                {category}
-              </h3>
-              {categoryResources.length === 0 ? (
-                <p className="py-5 font-mono text-sm">No resources added yet.</p>
-              ) : (
-                <ul>
-                  {categoryResources.map(({ title, description, href }, index) => {
-                    const available = href.trim() !== "" && !href.startsWith("[");
-                    const content = (
-                      <>
-                        <span className="block break-words font-display text-xl">{title}</span>
-                        <span className="mt-2 block break-words font-mono text-sm">{description}</span>
-                      </>
-                    );
-
-                    return (
-                      <li className="border-b-2 border-paper" key={`${title}-${index}`}>
-                        {available ? (
-                          <a
-                            className={`${resourceStyles} hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
-                            href={href}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                          >
-                            {content}
-                            <span className="sr-only"> (opens in a new tab)</span>
-                          </a>
-                        ) : (
-                          <div className={resourceStyles}>
-                            {content}
-                            <span className="mt-3 block font-mono text-xs">[LINK NOT SET]</span>
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      <section aria-labelledby="first-timer-heading" className="mt-12">
+        <h3 className="font-display text-3xl uppercase sm:text-4xl" id="first-timer-heading">
+          First-timer&apos;s guide
+        </h3>
+        <div className="mt-8 grid gap-x-12 md:grid-cols-2">
+          {firstTimerGuide.map(({ title, description, link }) => {
+            const available = link && link.href.trim() !== "" && !link.href.startsWith("[");
+            const external = link && !link.href.startsWith("#");
+            return (
+              <div className="border-t-2 border-paper py-6" key={title}>
+                <h4 className="font-mono text-sm font-bold uppercase">{title}</h4>
+                <p className="mt-3 font-mono text-sm leading-relaxed">{description}</p>
+                {link && (available ? (
+                  <a
+                    className="mt-3 inline-flex min-h-11 items-center border-b-2 border-paper font-mono text-sm font-bold hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    href={link.href}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    target={external ? "_blank" : undefined}
+                  >
+                    {link.label}
+                    {external && <span className="sr-only"> (opens in a new tab)</span>}
+                  </a>
+                ) : (
+                  <p className="mt-3 font-mono text-xs">[LINK NOT SET]</p>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      </section>
     </section>
   );
 }

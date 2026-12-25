@@ -26,7 +26,7 @@ export interface SocialLink {
 }
 
 export const socials: SocialLink[] = [
-  { platform: "Discord", handle: "[DISCORD_HANDLE]", href: "[DISCORD_URL]" },
+  { platform: "Discord", handle: "Join the Discord", href: "https://discord.gg/adFKYrWEe9" },
   { platform: "Twitch", handle: "[TWITCH_HANDLE]", href: "[TWITCH_URL]" },
   { platform: "YouTube", handle: "[YOUTUBE_HANDLE]", href: "[YOUTUBE_URL]" },
   { platform: "X", handle: "[X_HANDLE]", href: "[X_URL]" },
@@ -44,35 +44,47 @@ export interface ClubEvent {
 
 export interface CalendarData {
   updatedAt: string;
+  firstDay: string;
+  lastDay: string;
+  subscriptionUrl: string;
+  googleCalendarUrl: string;
   events: ClubEvent[];
 }
 
-export const resourceCategories = ["Fundamentals", "Game Guides", "Gear"] as const;
-
-export interface Resource {
-  category: (typeof resourceCategories)[number];
+export interface GuideItem {
   title: string;
   description: string;
-  href: string;
+  link?: { label: string; href: string };
 }
 
-export const resources: Resource[] = [
+const discord = socials.find((social) => social.platform === "Discord");
+if (!discord) throw new Error("The first-timer's guide requires the Discord social link.");
+
+export const firstTimerGuide: GuideItem[] = [
   {
-    category: "Fundamentals",
-    title: "[FUNDAMENTALS_GUIDE_TITLE]",
-    description: "[FUNDAMENTALS_GUIDE_DESCRIPTION]",
-    href: "[FUNDAMENTALS_GUIDE_URL]",
+    title: "What to expect",
+    description: "Events may have setups available. Bringing your own setup is appreciated, but it isn't required.",
   },
   {
-    category: "Game Guides",
-    title: "[GAME_GUIDE_TITLE]",
-    description: "[GAME_GUIDE_DESCRIPTION]",
-    href: "[GAME_GUIDE_URL]",
+    title: "What to bring",
+    description: "Bring your controller and any adapters you need. We sometimes have extras, but they aren't guaranteed.",
   },
   {
-    category: "Gear",
-    title: "[GEAR_GUIDE_TITLE]",
-    description: "[GEAR_GUIDE_DESCRIPTION]",
-    href: "[GEAR_GUIDE_URL]",
+    title: "Find an event",
+    description: "Check the events calendar for upcoming meetups and tournament details.",
+    link: { label: "View events", href: "#events" },
+  },
+  {
+    title: "Join a tournament",
+    description: "If an event has a tournament link, follow it to check registration and bracket details.",
+  },
+  {
+    title: "Come as you are",
+    description: "Bring a good attitude, and be respectful of other players and their gear.",
+  },
+  {
+    title: "Ask the community",
+    description: "Have questions or want to know whether your game will be played? Check in on Discord before you go.",
+    link: { label: "Join the Discord", href: discord.href },
   },
 ];

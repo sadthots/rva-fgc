@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calendarEvents, tournamentLinks } from "./calendar.mjs";
+import { calendarEvents, calendarWindow, tournamentLinks } from "./calendar.mjs";
+
+test("calendar browsing bounds match the Richmond-local sync date", () => {
+  assert.deepEqual(calendarWindow(new Date("2026-03-10T02:00:00Z")), {
+    firstDay: "2025-03-09",
+    lastDay: "2027-03-09",
+  });
+});
 
 test("expands recurring events across daylight saving time and applies overrides", () => {
   const ics = `BEGIN:VCALENDAR

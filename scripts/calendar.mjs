@@ -43,18 +43,21 @@ export function tournamentLinks(description) {
   return [...links.values()];
 }
 
-export function calendarEvents(ics, now = new Date()) {
-  if (!ics.includes("BEGIN:VCALENDAR") || !ics.includes("END:VCALENDAR")) {
-    throw new Error("The calendar feed is not a complete iCalendar document.");
-  }
+export function calendarWindow(now = new Date()) {
   const today = richmondDate.format(now);
   const shiftYear = (date, amount) => {
     const copy = new Date(`${date}T12:00:00Z`);
     copy.setUTCFullYear(copy.getUTCFullYear() + amount);
     return copy.toISOString().slice(0, 10);
   };
-  const firstDay = shiftYear(today, -1);
-  const lastDay = shiftYear(today, 1);
+  return { firstDay: shiftYear(today, -1), lastDay: shiftYear(today, 1) };
+}
+
+export function calendarEvents(ics, now = new Date()) {
+  if (!ics.includes("BEGIN:VCALENDAR") || !ics.includes("END:VCALENDAR")) {
+    throw new Error("The calendar feed is not a complete iCalendar document.");
+  }
+  const { firstDay, lastDay } = calendarWindow(now);
   const from = new Date(`${firstDay}T00:00:00Z`);
   const to = new Date(`${lastDay}T23:59:59Z`);
   from.setUTCDate(from.getUTCDate() - 1);

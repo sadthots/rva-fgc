@@ -7,8 +7,8 @@ Vite, React, TypeScript, and Tailwind CSS starter for the RVA FGC landing page.
 Install dependencies with `npm install`, then start the dev server with `npm run dev`.
 Node.js 22 or newer is required.
 
-Social links and resources are defined in `src/data/site.ts`. Replace the bracketed
-placeholders as details are confirmed.
+Social links and first-timer guide text are defined in `src/data/site.ts`. Replace
+the bracketed placeholders as details are confirmed.
 
 ## Calendar
 
@@ -18,8 +18,10 @@ requires an internet connection and fails rather than publishing an empty calend
 if the download fails. Run `npm run calendar:sync` to refresh a running dev server.
 The generated `public/calendar.json` is not committed.
 
-Events within one year before and after the sync date are included, including
-recurring events and exceptions. Times are displayed in Richmond's time zone.
+The Events page shows the next three events and a month-by-month calendar. The
+calendar includes events within one year before and after the sync date, including
+recurring events and exceptions. Visitors can subscribe to the public calendar
+using Google Calendar or another calendar app. Times are displayed in Richmond's time zone.
 Put HTTPS start.gg or parry.gg links in the event description to display them
 on the site. Anyone can see the calendar information published on the site.
 
