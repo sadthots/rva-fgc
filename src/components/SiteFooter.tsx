@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { siteName, socials } from "../data/site";
+import { socials } from "../data/site";
 import type { SocialLink } from "../data/site";
 
 const socialIcons: Record<SocialLink["platform"], ReactNode> = {
@@ -17,7 +17,7 @@ export function SiteFooter() {
     <footer className="border-t-2 border-paper">
       <div className="mx-auto flex min-h-16 max-w-7xl flex-col items-start justify-between gap-2 px-4 py-4 sm:flex-row sm:items-center sm:px-6">
         <p className="font-mono text-sm text-paper">
-          {siteName} · Richmond, VA
+          Support Your Locals · Richmond, VA
         </p>
         {availableSocials.length > 0 && (
           <nav aria-label="Social links">

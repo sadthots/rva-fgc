@@ -117,23 +117,6 @@ export function Events() {
           <p className="mt-4 font-mono text-xs">
             Calendar updated {displayUpdated.format(new Date(calendar.data.updatedAt))} ET
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              className="inline-flex min-h-11 items-center border-2 border-paper px-5 font-mono text-sm font-bold hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-              href={calendar.data.subscriptionUrl}
-            >
-              Subscribe in a calendar app
-            </a>
-            <a
-              className="inline-flex min-h-11 items-center border-2 border-paper px-5 font-mono text-sm font-bold hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-              href={calendar.data.googleCalendarUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              Add to Google Calendar
-            </a>
-          </div>
-          <p className="mt-3 font-mono text-xs">Calendar apps may update subscriptions on their own schedule.</p>
           <h3 className="mb-6 mt-12 font-display text-3xl uppercase">Next up</h3>
           {upcoming.length === 0 ? (
             <p className="border-y-2 border-paper py-8 font-mono text-base">
@@ -143,6 +126,24 @@ export function Events() {
             <EventList events={upcoming} label="Upcoming events" />
           )}
           <EventsCalendar data={calendar.data} today={today} />
+          <div className="mt-10 border-t-2 border-paper pt-6">
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                className="inline-flex min-h-11 items-center border-2 border-paper px-5 font-mono text-sm font-bold hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                href={calendar.data.googleCalendarUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Add to Google Calendar
+              </a>
+              <a
+                className="inline-flex min-h-11 items-center border-2 border-paper px-5 font-mono text-sm font-bold hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                href={calendar.data.subscriptionUrl}
+              >
+                Subscribe in another calendar app
+              </a>
+            </div>
+          </div>
         </>
       )}
     </section>

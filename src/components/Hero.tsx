@@ -1,4 +1,5 @@
 import { logoPath, navigationLinks, socials } from "../data/site";
+import { WhatIsRvaFgc } from "./WhatIsRvaFgc";
 
 const buttonStyles =
   "inline-flex min-h-11 items-center justify-center border-2 px-6 py-3 font-mono text-sm font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
@@ -14,62 +15,65 @@ export function Hero() {
   const discordAvailable = !discordLink.href.startsWith("[");
 
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="flex min-h-[100svh] flex-col justify-center bg-ink px-4 py-16 sm:px-6 lg:py-24"
-    >
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
-          <div className="w-full max-w-[28rem] md:max-w-none">
-            <img
-              alt="RVA FGC"
-              className="block h-auto w-full"
-              src={logoPath}
-            />
-          </div>
+    <>
+      <section
+        aria-labelledby="hero-heading"
+        className="flex min-h-[calc(100svh-4rem)] flex-col justify-start bg-ink px-4 pt-12 pb-16 sm:px-6 lg:pt-20"
+      >
+        <div className="mx-auto w-full max-w-7xl">
+          <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
+            <div className="w-full max-w-[28rem] md:max-w-none">
+              <img
+                alt="RVA FGC"
+                className="block h-auto w-full"
+                src={logoPath}
+              />
+            </div>
 
-          <div className="max-w-2xl md:py-12">
-            <h1
-              className="font-display text-[clamp(2.5rem,6vw,5.75rem)] leading-[1.05] tracking-tight text-paper"
-              id="hero-heading"
-            >
-              Richmond&apos;s Fighting Game Community.
-            </h1>
-            <p className="mt-6 max-w-xl font-mono text-base leading-relaxed text-paper sm:text-lg">
-              Weekly events for players of all skill levels.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                className={`${buttonStyles} border-accent bg-accent text-black hover:border-paper hover:bg-paper`}
-                href={eventsLink.href}
+            <div className="max-w-2xl md:py-12">
+              <h1
+                className="font-display text-[clamp(2.5rem,6vw,5.75rem)] leading-[1.05] tracking-tight text-paper"
+                id="hero-heading"
               >
-                Next event
-              </a>
-              {discordAvailable ? (
+                Richmond&apos;s Fighting Game Community.
+              </h1>
+              <p className="mt-6 max-w-xl font-mono text-base leading-relaxed text-paper sm:text-lg">
+                Weekly events for players of all skill levels.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
                 <a
-                  className={`${buttonStyles} border-paper text-paper hover:bg-paper hover:text-ink`}
-                  href={discordLink.href}
+                  className={`${buttonStyles} border-accent bg-accent text-black hover:border-paper hover:bg-paper`}
+                  href={eventsLink.href}
                 >
-                  Join the Discord
+                  Next event
                 </a>
-              ) : (
-                <button
-                  className={`${buttonStyles} cursor-not-allowed border-paper text-paper`}
-                  disabled
-                  type="button"
-                >
-                  Join the Discord
-                </button>
+                {discordAvailable ? (
+                  <a
+                    className={`${buttonStyles} border-paper text-paper hover:bg-paper hover:text-ink`}
+                    href={discordLink.href}
+                  >
+                    Join the Discord
+                  </a>
+                ) : (
+                  <button
+                    className={`${buttonStyles} cursor-not-allowed border-paper text-paper`}
+                    disabled
+                    type="button"
+                  >
+                    Join the Discord
+                  </button>
+                )}
+              </div>
+              {!discordAvailable && (
+                <p className="mt-3 font-mono text-xs text-paper">
+                  Discord link: {discordLink.href}
+                </p>
               )}
             </div>
-            {!discordAvailable && (
-              <p className="mt-3 font-mono text-xs text-paper">
-                Discord link: {discordLink.href}
-              </p>
-            )}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <WhatIsRvaFgc />
+    </>
   );
 }

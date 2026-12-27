@@ -62,34 +62,21 @@ if (!discord) throw new Error("The first-timer's guide requires the Discord soci
 
 export const firstTimerGuide: GuideItem[] = [
   {
-    title: "What to expect",
-    description: "Events may have setups available. Bringing your own setup is appreciated, but it isn't required.",
-  },
-  {
-    title: "What to bring",
-    description: "Bring your controller and any adapters you need. We sometimes have extras, but they aren't guaranteed.",
+    title: "What to expect/bring",
+    description: "Events should have a couple setups available. Bringing your own setup is always appreciated, but it isn't required. You should bring your controller and any adapters you need. We sometimes have extras, but they aren't guaranteed. If you're heading to a tournament make sure to check the event details for any specific requirements on top of that.",
   },
   {
     title: "Hygiene at events",
     description: "Things can get hot at events! Shower the night before or day of, and use deodorant or antiperspirant when you can. It doesn't replace a shower. Nobody wants the awkward conversation, but venues may ask you to leave over hygiene concerns.",
   },
   {
-    title: "Find an event",
-    description: "Check the events calendar for upcoming meetups and tournament details.",
-    link: { label: "View events", href: "#events" },
-  },
-  {
-    title: "Join a tournament",
-    description: "If an event has a tournament link, follow it to check registration and bracket details.",
-  },
-  {
     title: "Respect everyone",
-    description: "Talking smack and getting hyped is totally okay! Harassment and hate speech, including based on race or LGBTQ+ identity, aren't welcome in person or online. Keep social media drama out of Discord, and respect other players and their gear.",
-    link: { label: "Read the FGC Code of Conduct", href: "https://fgcoc.com/" },
+    description: "We all love to play and compete, but respect is key. Harassment and hate speech, including based on race or LGBTQ+ identity, aren't welcome in person or online. Keep social media drama out of Discord, and respect other players and their gear.",
+    link: { label: "FGC Code of Conduct", href: "https://fgcoc.com/" },
   },
   {
     title: "Ask the community",
-    description: "Have questions or want to know whether your game will be played? Check in on Discord before you go.",
-    link: { label: "Join the Discord", href: discord.href },
+    description: "Have questions about specifics not addressed in the guide or on the event sign up? Do you want to know whether your game will be played? Where's a good place to eat near the venue? Pop by the Discord before you go.",
+    link: { label: "Discord", href: discord.href },
   },
 ];

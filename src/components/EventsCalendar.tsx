@@ -55,7 +55,6 @@ export function EventsCalendar({ data, today }: { data: CalendarData; today: str
   return (
     <section aria-labelledby="calendar-heading" className="mt-16">
       <h3 className="font-display text-3xl uppercase" id="calendar-heading">Calendar</h3>
-      <p className="mt-3 font-mono text-sm">Choose a date to see its events.</p>
       <div className="mt-6 flex items-center justify-between gap-2 border-y-2 border-paper py-3">
         <button
           aria-label="Previous month"
