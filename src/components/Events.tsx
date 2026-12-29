@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import type { CalendarData } from "../data/site";
 import { EventList } from "./EventList";
 import { EventsCalendar } from "./EventsCalendar";
+import { NearbyTournaments } from "./NearbyTournaments";
 
+// Use Richmond's time zone so the upcoming list follows local dates.
 const richmondDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York",
   year: "numeric",
@@ -16,11 +18,13 @@ const displayUpdated = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
+// The page can be loading, show an error, or display successfully loaded data.
 type CalendarState =
   | { status: "loading" }
   | { status: "error" }
   | { status: "loaded"; data: CalendarData };
 
+// Check the downloaded data before using it, so a bad calendar produces an error message.
 function isCalendarDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
@@ -56,15 +60,18 @@ function isCalendarData(value: unknown): value is CalendarData {
   });
 }
 
+// Events page: upcoming events, the month grid, and calendar subscription links.
 export function Events() {
   const [now, setNow] = useState(() => new Date());
   const [calendar, setCalendar] = useState<CalendarState>({ status: "loading" });
 
+  // Recheck the current time every minute to keep the "Next up" list current.
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
 
+  // Load calendar.json generated during site sync; edit event details in Google Calendar.
   useEffect(() => {
     const controller = new AbortController();
     async function loadCalendar() {
@@ -87,6 +94,8 @@ export function Events() {
     return () => controller.abort();
   }, []);
 
+  // Keep only events that have not started yet, then show at most three.
+  // All-day events remain upcoming through their calendar date.
   const today = richmondDate.format(now);
   const events = calendar.status === "loaded" ? calendar.data.events : [];
   const upcoming = events.filter((event) =>
@@ -125,7 +134,9 @@ export function Events() {
           ) : (
             <EventList events={upcoming} label="Upcoming events" />
           )}
+          {/* The interactive month grid is defined in EventsCalendar.tsx. */}
           <EventsCalendar data={calendar.data} today={today} />
+          {/* These links let visitors subscribe using Google Calendar or another app. */}
           <div className="mt-10 border-t-2 border-paper pt-6">
             <div className="mt-5 flex flex-wrap gap-3">
               <a
@@ -146,6 +157,7 @@ export function Events() {
           </div>
         </>
       )}
+      <NearbyTournaments />
     </section>
   );
 }

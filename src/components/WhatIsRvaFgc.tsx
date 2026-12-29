@@ -1,3 +1,4 @@
+// The introduction underneath the home hero. Edit the heading and paragraph here.
 export function WhatIsRvaFgc() {
   return (
     <section
@@ -19,6 +20,7 @@ export function WhatIsRvaFgc() {
             you&apos;re new to the scene and just starting out or have been playing for years,you&apos;re welcome here.
           </p>
         </div>
+        {/* The words in this list appear in the column beside the introduction. */}
         <div aria-label="What brings the community together" className="border-y-2 border-paper">
           {["Casuals", "Tournaments", "Community"].map((item) => (
             <p

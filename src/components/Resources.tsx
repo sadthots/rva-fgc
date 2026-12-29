@@ -1,3 +1,4 @@
+// Guide wording and links live in data/site.ts; this file controls their layout.
 import { firstTimerGuide } from "../data/site";
 
 export function Resources() {
@@ -15,6 +16,7 @@ export function Resources() {
           First-timer&apos;s guide
         </h3>
         <div className="mt-8 grid gap-x-12 md:grid-cols-2">
+          {/* map creates one section for every item in the firstTimerGuide list. */}
           {firstTimerGuide.map(({ title, description, link }) => {
             const available = link && link.href.trim() !== "" && !link.href.startsWith("[");
             const external = link && !link.href.startsWith("#");

@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
+/* Site-wide colors and fonts. Tailwind classes such as bg-ink and text-paper use these values. */
 @theme {
   --color-ink: #231f20;
   --color-paper: #ffffff;
   --color-accent: #ff3b2f;
   --font-display: "Archivo Black", sans-serif;
   --font-mono: "Space Mono", monospace;
+  /* Keep corners square throughout the site. */
   --radius-xs: 0;
   --radius-sm: 0;
   --radius-md: 0;
@@ -16,6 +18,7 @@
   --radius-4xl: 0;
 }
 
+/* Base browser settings shared by every page. */
 :root {
   color-scheme: dark;
   font-family: var(--font-mono);
@@ -41,6 +44,7 @@ a {
   text-decoration: none;
 }
 
+/* Animations for moving between the site's views. */
 @keyframes slide-forward {
   from {
     transform: translateX(12%);
@@ -67,6 +71,7 @@ a {
   animation: slide-backward 180ms ease-out;
 }
 
+/* Respect visitors who ask their device to reduce animation. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

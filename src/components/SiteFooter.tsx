@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { socials } from "../data/site";
 import type { SocialLink } from "../data/site";
 
+// Simple SVG drawings shown beside each social link.
 const socialIcons: Record<SocialLink["platform"], ReactNode> = {
   Discord: <><path d="M4 5h16v12H9l-5 3V5Z" /><circle cx="9" cy="11" r="0.8" /><circle cx="15" cy="11" r="0.8" /></>,
   Twitch: <><path d="M4 4h16v13H9l-5 3V4Z" /><path d="m10 8 5 3-5 3V8Z" /></>,
@@ -11,11 +12,13 @@ const socialIcons: Record<SocialLink["platform"], ReactNode> = {
 };
 
 export function SiteFooter() {
+  // Bracketed placeholder URLs are hidden until a real link is added in data/site.ts.
   const availableSocials = socials.filter(({ href }) => href.trim() !== "" && !href.trim().startsWith("["));
 
   return (
     <footer className="border-t-2 border-paper">
       <div className="mx-auto flex min-h-16 max-w-7xl flex-col items-start justify-between gap-2 px-4 py-4 sm:flex-row sm:items-center sm:px-6">
+        {/* Edit the footer's visible text here. */}
         <p className="font-mono text-sm text-paper">
           Support Your Locals · Richmond, VA
         </p>

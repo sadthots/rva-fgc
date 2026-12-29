@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { CalendarData } from "../data/site";
 import { EventList } from "./EventList";
 
+// Format calendar labels in UTC so date-only values do not shift by a day.
 const monthFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
   month: "long",
@@ -26,6 +27,7 @@ function moveMonth(month: string, offset: number) {
   return date.toISOString().slice(0, 7);
 }
 
+// The month grid and the list for whichever date the visitor selects.
 export function EventsCalendar({ data, today }: { data: CalendarData; today: string }) {
   const [selectedDay, setSelectedDay] = useState(() =>
     today < data.firstDay ? data.firstDay : today > data.lastDay ? data.lastDay : today,
@@ -33,10 +35,12 @@ export function EventsCalendar({ data, today }: { data: CalendarData; today: str
   const month = selectedDay.slice(0, 7);
   const first = monthDate(month);
   const daysInMonth = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  // Add empty cells before the first day so dates line up under the right weekdays.
   const cells = Array.from({ length: Math.ceil((first.getUTCDay() + daysInMonth) / 7) * 7 }, (_, index) => {
     const day = index - first.getUTCDay() + 1;
     return day > 0 && day <= daysInMonth ? `${month}-${String(day).padStart(2, "0")}` : null;
   });
+  // Group events by date for the counts in the grid and the selected day's list.
   const eventsByDay = new Map<string, typeof data.events>();
   for (const event of data.events) {
     const events = eventsByDay.get(event.date) ?? [];
@@ -46,6 +50,7 @@ export function EventsCalendar({ data, today }: { data: CalendarData; today: str
   const selectedEvents = eventsByDay.get(selectedDay) ?? [];
   const selectedLabel = dayFormat.format(new Date(`${selectedDay}T00:00:00Z`));
 
+  // Arrow buttons move one month at a time within the available calendar range.
   function changeMonth(offset: number) {
     const nextMonth = moveMonth(month, offset);
     const firstOfMonth = `${nextMonth}-01`;
@@ -78,6 +83,7 @@ export function EventsCalendar({ data, today }: { data: CalendarData; today: str
           &gt;
         </button>
       </div>
+      {/* The table lays out the weekday headings and clickable dates. */}
       <table aria-label={`${monthFormat.format(first)} event calendar`} className="mt-2 w-full table-fixed border-collapse">
         <thead>
           <tr>

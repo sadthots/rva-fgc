@@ -1,3 +1,4 @@
+// Placeholder sections for future results, standings, and media; no feeds are connected yet.
 export function Community() {
   return (
     <section

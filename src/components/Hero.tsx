@@ -1,9 +1,11 @@
 import { logoPath, navigationLinks, socials } from "../data/site";
 import { WhatIsRvaFgc } from "./WhatIsRvaFgc";
 
+// These shared Tailwind classes control the size and appearance of both hero buttons.
 const buttonStyles =
   "inline-flex min-h-11 items-center justify-center border-2 px-6 py-3 font-mono text-sm font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
+// Home page: the first screen plus the introduction beneath it.
 export function Hero() {
   const eventsLink = navigationLinks.find((link) => link.label === "Events");
   const discordLink = socials.find((link) => link.platform === "Discord");
@@ -14,8 +16,11 @@ export function Hero() {
 
   const discordAvailable = !discordLink.href.startsWith("[");
 
+  // Content between the <h1> and <p> tags below is the visible homepage copy.
   return (
     <>
+      {/* min-h sets the hero's minimum height; pt-12 controls its top padding.
+          lg:pt-20 changes that padding on larger screens. */}
       <section
         aria-labelledby="hero-heading"
         className="flex min-h-[calc(100svh-4rem)] flex-col justify-start bg-ink px-4 pt-12 pb-16 sm:px-6 lg:pt-20"
@@ -73,6 +78,7 @@ export function Hero() {
           </div>
         </div>
       </section>
+      {/* This separate component adds "What is RVA FGC?" below the hero. */}
       <WhatIsRvaFgc />
     </>
   );

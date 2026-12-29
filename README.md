@@ -25,6 +25,20 @@ using Google Calendar or another calendar app. Times are displayed in Richmond's
 Put HTTPS start.gg or parry.gg links in the event description to display them
 on the site. Anyone can see the calendar information published on the site.
 
+## Nearby tournaments
+
+The Events page also lists upcoming start.gg tournaments within 100 miles of
+Richmond. `scripts/startgg.mjs` contains the game and series search terms. The
+search uses matching games listed by start.gg, so games with unexpected names
+may need another term, and it may include mixed-game tournaments.
+
+The GitHub Pages build reads the `startgg` secret from the `github-pages`
+environment (or repository-level Actions secrets) and runs
+`scripts/sync-startgg.mjs`. It publishes tournament information, never the API
+token, in `public/tournaments.json`. This generated file is not committed.
+If the sync fails, the deployment fails and the last deployed site stays online.
+Locally, the nearby section shows an error until a sync has created this file.
+
 ## GitHub Pages
 
 The included workflow builds and deploys on pushes to `main`, approximately hourly,
@@ -39,4 +53,4 @@ The logo, Events, Resources, and Community navigation open separate views. Their
 URLs use `#top`, `#events`, `#resources`, and `#community`, respectively. Existing
 `#socials` links open the Community view. Social links appear in the footer when
 their URLs are configured. The Community results, leaderboard, and media sections
-are placeholders; no tournament API is connected yet.
+are placeholders; no standings or results API is connected yet.

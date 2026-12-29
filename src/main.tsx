@@ -6,6 +6,8 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
+// Start the React site inside the <div id="root"> in index.html.
+// The imports above load the fonts and global styles used throughout the site.
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

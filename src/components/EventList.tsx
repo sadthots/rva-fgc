@@ -1,5 +1,6 @@
 import type { ClubEvent } from "../data/site";
 
+// Dates are formatted separately from times to preserve each event's calendar day.
 const displayDate = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
   year: "numeric",
@@ -14,6 +15,8 @@ const displayTime = new Intl.DateTimeFormat("en-US", {
   timeZoneName: "short",
 });
 
+// A reusable event list, shown under "Next up" and for a selected calendar day.
+// Event names, dates, locations, and tournament links come from Google Calendar.
 export function EventList({ events, label }: { events: ClubEvent[]; label: string }) {
   return (
     <ul aria-label={label} className="border-t-2 border-paper">

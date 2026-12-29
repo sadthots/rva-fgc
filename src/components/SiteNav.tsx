@@ -1,6 +1,8 @@
 import { homeLink, logoPath, navigationLinks } from "../data/site";
 import type { NavigationHref } from "../data/site";
 
+// The sticky top navigation. Labels and destinations are configured in data/site.ts.
+// activeHref tells it which link to mark as the current page.
 export function SiteNav({ activeHref }: { activeHref: NavigationHref }) {
   return (
     <header className="sticky top-0 z-10 border-b-2 border-paper bg-ink">
