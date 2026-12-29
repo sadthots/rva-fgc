@@ -17,7 +17,8 @@ test("finds matching game series and combines nearby tournament pages", async ()
       ] } };
     }
     const item = (id, startAt) => ({
-      id, startAt, name: `Event ${id}`, slug: `tournament/event-${id}`, city: "Richmond", addrState: "VA",
+      id, startAt, endAt: id === 2 ? startAt + 7200 : null,
+      name: `Event ${id}`, slug: `tournament/event-${id}`, city: "Richmond", addrState: "VA",
     });
     return { tournaments: { pageInfo: { totalPages: 2 }, nodes:
       variables.page === 1 ? [item(2, 1_800_000_000)] : [item(1, 1_700_000_000), item(2, 1_800_000_000)],
@@ -28,6 +29,10 @@ test("finds matching game series and combines nearby tournament pages", async ()
   assert.deepEqual(result.tournaments.map(({ id }) => id), ["1", "2"]);
   assert.equal(result.tournaments[0].url, "https://www.start.gg/tournament/event-1");
   assert.equal(result.tournaments[0].location, "Richmond, VA");
+  assert.equal(result.tournaments[0].estimatedEnd, true);
+  assert.equal(Date.parse(result.tournaments[0].end) - Date.parse(result.tournaments[0].start), 4 * 60 * 60 * 1000);
+  assert.equal(result.tournaments[1].estimatedEnd, false);
+  assert.equal(Date.parse(result.tournaments[1].end) - Date.parse(result.tournaments[1].start), 2 * 60 * 60 * 1000);
   const tournamentRequest = requests.find(({ variables }) => variables.ids);
   assert.match(tournamentRequest.query, /distance: "100mi"/);
   assert.equal(tournamentRequest.variables.ids.length, gameSearches.length);

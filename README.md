@@ -25,19 +25,35 @@ using Google Calendar or another calendar app. Times are displayed in Richmond's
 Put HTTPS start.gg or parry.gg links in the event description to display them
 on the site. Anyone can see the calendar information published on the site.
 
-## Nearby tournaments
+## Start.gg calendar imports
 
-The Events page also lists upcoming start.gg tournaments within 100 miles of
-Richmond. `scripts/startgg.mjs` contains the game and series search terms. The
-search uses matching games listed by start.gg, so games with unexpected names
-may need another term, and it may include mixed-game tournaments.
+The deployment workflow finds upcoming start.gg tournaments within 100 miles of
+Richmond and adds them to the Google Calendar before building the site.
+`scripts/startgg.mjs` contains the game and series search terms. The search uses
+matching games listed by start.gg, so games with unexpected names may need
+another term, and it may include mixed-game tournaments.
 
-The GitHub Pages build reads the `startgg` secret from the `github-pages`
-environment (or repository-level Actions secrets) and runs
-`scripts/sync-startgg.mjs`. It publishes tournament information, never the API
-token, in `public/tournaments.json`. This generated file is not committed.
-If the sync fails, the deployment fails and the last deployed site stays online.
-Locally, the nearby section shows an error until a sync has created this file.
+Imports include a start.gg link. If the end time is missing or invalid, the
+event lasts four hours and notes that the end time is estimated. Existing
+calendar events with the same tournament link are not duplicated or changed.
+Events created by the sync can be updated by it; changes to their title, time,
+location, and description may be overwritten. Events that disappear from the
+search are kept; upcoming ones are reported in the workflow log for review.
+A manually removed imported event is skipped while Google Calendar retains its
+deletion record.
+
+The workflow needs the existing `startgg` secret and a
+`GOOGLE_SERVICE_ACCOUNT_JSON` secret in the `github-pages` environment (or
+repository-level Actions secrets). Enable the Google Calendar API in a Google
+Cloud project, create a service account, share the existing club calendar with
+its email using permission to make changes to events, and store its JSON key in
+that GitHub secret. The service account's permission technically allows it to
+change all events on the shared calendar, even though this sync only updates
+events marked as its own. Never commit or share the key.
+
+The generated `tournaments.json` is not committed or published. If either
+sync fails, deployment fails and the previous site remains online. Google
+Calendar's public feed may take time to reflect newly added or changed events.
 
 ## GitHub Pages
 

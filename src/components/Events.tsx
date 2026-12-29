@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { CalendarData } from "../data/site";
 import { EventList } from "./EventList";
 import { EventsCalendar } from "./EventsCalendar";
-import { NearbyTournaments } from "./NearbyTournaments";
 
 // Use Richmond's time zone so the upcoming list follows local dates.
 const richmondDate = new Intl.DateTimeFormat("en-CA", {
@@ -157,7 +156,6 @@ export function Events() {
           </div>
         </>
       )}
-      <NearbyTournaments />
     </section>
   );
 }

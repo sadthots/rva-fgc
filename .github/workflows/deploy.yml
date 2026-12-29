@@ -30,6 +30,9 @@ jobs:
       - run: node scripts/sync-startgg.mjs
         env:
           STARTGG_TOKEN: ${{ secrets.startgg }}
+      - run: node scripts/sync-google-calendar.mjs
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -18,5 +18,5 @@ async function request(query, variables) {
 }
 
 const data = await getNearbyTournaments(request);
-await writeFile(new URL("../public/tournaments.json", import.meta.url), `${JSON.stringify(data, null, 2)}\n`);
+await writeFile(new URL("../tournaments.json", import.meta.url), `${JSON.stringify(data, null, 2)}\n`);
 console.log(`Start.gg sync complete: ${data.tournaments.length} tournaments.`);

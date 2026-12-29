@@ -15,6 +15,7 @@
   "dependencies": {
     "@fontsource/archivo-black": "^5.2.6",
     "@fontsource/space-mono": "^5.2.6",
+    "google-auth-library": "^11.4.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },

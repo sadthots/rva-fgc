@@ -32,7 +32,7 @@ const tournamentQuery = `
       }
     }) {
       pageInfo { totalPages }
-      nodes { id name slug startAt city addrState }
+      nodes { id name slug startAt endAt city addrState venueName venueAddress }
     }
   }
 `;
@@ -84,18 +84,27 @@ export async function getNearbyTournaments(request, now = new Date()) {
         typeof item.name !== "string" || !item.name.trim() ||
         typeof item.slug !== "string" || !/^tournament\/[a-z0-9][a-z0-9_-]*$/i.test(item.slug) ||
         !Number.isSafeInteger(item.startAt) || item.startAt < 0 ||
+        (item.endAt != null && (!Number.isSafeInteger(item.endAt) || item.endAt < 0)) ||
         (item.city != null && typeof item.city !== "string") ||
-        (item.addrState != null && typeof item.addrState !== "string")) {
+        (item.addrState != null && typeof item.addrState !== "string") ||
+        (item.venueName != null && typeof item.venueName !== "string") ||
+        (item.venueAddress != null && typeof item.venueAddress !== "string")) {
       throw new Error("Start.gg returned an invalid tournament.");
     }
     const start = new Date(item.startAt * 1000);
     if (Number.isNaN(start.getTime())) throw new Error("Start.gg returned an invalid tournament date.");
+    const estimatedEnd = item.endAt == null || item.endAt <= item.startAt;
+    const end = new Date((estimatedEnd ? item.startAt + 4 * 60 * 60 : item.endAt) * 1000);
+    if (Number.isNaN(end.getTime())) throw new Error("Start.gg returned an invalid tournament end date.");
     tournaments.set(String(item.id), {
       id: String(item.id),
       name: item.name,
       url: `https://www.start.gg/${item.slug}`,
       start: start.toISOString(),
-      location: [item.city, item.addrState].filter(Boolean).join(", "),
+      end: end.toISOString(),
+      estimatedEnd,
+      location: [item.venueName, item.venueAddress || [item.city, item.addrState].filter(Boolean).join(", ")]
+        .filter(Boolean).join(", "),
     });
   }
   return {
