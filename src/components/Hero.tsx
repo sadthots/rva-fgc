@@ -40,7 +40,7 @@ export function Hero() {
         className="flex min-h-[calc(100svh-4rem)] flex-col justify-start px-4 pt-12 pb-16 sm:px-6 lg:pt-20"
       >
         <div className="mx-auto w-full max-w-7xl">
-          <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
+          <div className="grid items-center gap-10 bg-ink/90 p-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
             <div className="mx-auto w-full max-w-[25rem] md:max-w-[90%]">
               <img
                 alt="RVA FGC"
