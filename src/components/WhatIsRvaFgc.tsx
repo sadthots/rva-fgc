@@ -1,19 +1,19 @@
-// The introduction underneath the home hero. Edit the heading and paragraph here.
+// The introduction on the About Us page. Edit the heading and paragraph here.
 export function WhatIsRvaFgc() {
   return (
     <section
       aria-labelledby="what-is-rva-fgc-heading"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24"
+      className="mt-12"
       id="what-is-rva-fgc"
     >
       <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] md:items-center md:gap-16">
         <div>
-          <h2
+          <h3
             className="mt-4 font-display text-4xl uppercase leading-tight sm:text-5xl"
             id="what-is-rva-fgc-heading"
           >
             What is RVA FGC?
-          </h2>
+          </h3>
           <p className="mt-6 max-w-2xl font-mono text-sm leading-relaxed sm:text-base">
             We&apos;re a local social club for people who love fighting games. We get together for
             casual play, tournaments, and time with other players from around the greater Richmond area. Whether

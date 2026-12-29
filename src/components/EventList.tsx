@@ -31,7 +31,18 @@ export function EventList({ events, label }: { events: ClubEvent[]; label: strin
           </time>
           <div className="min-w-0">
             <p className="break-words font-display text-2xl">{event.name}</p>
-            {event.venue && <p className="mt-2 break-words font-mono text-sm">{event.venue}</p>}
+            {event.venue && (
+              <p className="mt-2 break-words font-mono text-sm">
+                <a
+                  className="underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.venue)}`}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {event.venue}<span className="sr-only"> (opens in Google Maps in a new tab)</span>
+                </a>
+              </p>
+            )}
           </div>
           {event.links.length > 0 && (
             <div className="flex flex-wrap gap-2">

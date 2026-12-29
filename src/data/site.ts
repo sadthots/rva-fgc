@@ -4,7 +4,7 @@ export const siteName = "RVA FGC";
 export const logoPath = `${import.meta.env.BASE_URL}hirezFGClogo.PNG`;
 
 // TypeScript types describe the allowed shape of data; they are not displayed on the site.
-export type NavigationHref = "#top" | "#events" | "#resources" | "#community";
+export type NavigationHref = "#top" | "#events" | "#resources" | "#about";
 
 export interface NavigationLink {
   label: string;
@@ -21,7 +21,15 @@ export const homeLink: NavigationLink = {
 export const navigationLinks: NavigationLink[] = [
   { label: "Events", href: "#events" },
   { label: "Resources", href: "#resources" },
-  { label: "Community", href: "#community" },
+  { label: "About Us", href: "#about" },
+];
+
+// Friends and their websites, shown on the About Us page.
+export const friends = [
+  { name: "The Veil Brewing", href: "https://www.theveilbrewing.com/" },
+  { name: "The Answer", href: "https://www.theanswerbrewpub.com/" },
+  { name: "Toy Lair", href: "https://toylairrva.com/" },
+  { name: "Dawnstar Games", href: "https://www.dawnstarvideogames.com/" },
 ];
 
 export interface SocialLink {

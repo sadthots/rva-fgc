@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentType } from "react";
-import { Community } from "./components/Community";
+import { About } from "./components/About";
 import { Events } from "./components/Events";
 import { Hero } from "./components/Hero";
 import { Resources } from "./components/Resources";
@@ -15,12 +15,12 @@ const views: Record<NavigationHref, ComponentType> = {
   "#top": Hero,
   "#events": Events,
   "#resources": Resources,
-  "#community": Community,
+  "#about": About,
 };
 
-// Keep old #socials links working by opening the newer Community view.
+// Keep old Community and Socials links working by opening About Us.
 function currentView(): NavigationHref {
-  if (window.location.hash === "#socials") return "#community";
+  if (window.location.hash === "#socials" || window.location.hash === "#community") return "#about";
   return viewOrder.find((href) => href === window.location.hash) ?? homeLink.href;
 }
 

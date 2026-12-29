@@ -7,8 +7,8 @@ Vite, React, TypeScript, and Tailwind CSS starter for the RVA FGC landing page.
 Install dependencies with `npm install`, then start the dev server with `npm run dev`.
 Node.js 22 or newer is required.
 
-Social links and first-timer guide text are defined in `src/data/site.ts`. Replace
-the bracketed placeholders as details are confirmed.
+Social links, friend links, and first-timer guide text are defined in
+`src/data/site.ts`. Replace the bracketed placeholders as details are confirmed.
 
 ## Home page photos
 
@@ -72,8 +72,7 @@ Actions can be delayed and are disabled after 60 days without activity in a publ
 repository. If a sync fails, the workflow fails and the previously deployed site
 remains online with its last update time shown.
 
-The logo, Events, Resources, and Community navigation open separate views. Their
-URLs use `#top`, `#events`, `#resources`, and `#community`, respectively. Existing
-`#socials` links open the Community view. Social links appear in the footer when
-their URLs are configured. The Community results, leaderboard, and media sections
-are placeholders; no standings or results API is connected yet.
+The logo, Events, Resources, and About Us navigation open separate views. Their
+URLs use `#top`, `#events`, `#resources`, and `#about`, respectively. Existing
+`#community` and `#socials` links open the About Us view. Social links appear in
+the footer when their URLs are configured.

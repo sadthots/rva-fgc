@@ -1,5 +1,4 @@
 import { logoPath, navigationLinks, socials } from "../data/site";
-import { WhatIsRvaFgc } from "./WhatIsRvaFgc";
 
 // These shared Tailwind classes control the size and appearance of both hero buttons.
 const buttonStyles =
@@ -14,7 +13,7 @@ const backgroundPhoto = backgroundPhotos.length > 0
   ? backgroundPhotos[Math.floor(Math.random() * backgroundPhotos.length)]
   : undefined;
 
-// Home page: the first screen plus the introduction beneath it.
+// The home page's logo, headline, and buttons.
 export function Hero() {
   const eventsLink = navigationLinks.find((link) => link.label === "Events");
   const discordLink = socials.find((link) => link.platform === "Discord");
@@ -92,8 +91,6 @@ export function Hero() {
           </div>
         </div>
       </section>
-      {/* This separate component adds "What is RVA FGC?" below the hero. */}
-      <WhatIsRvaFgc />
     </div>
   );
 }
