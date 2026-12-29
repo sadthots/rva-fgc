@@ -10,6 +10,13 @@ Node.js 22 or newer is required.
 Social links and first-timer guide text are defined in `src/data/site.ts`. Replace
 the bracketed placeholders as details are confirmed.
 
+## Home page photos
+
+Put JPG, JPEG, PNG, or WebP photos in `src/assets/backgrounds`. The site picks
+one randomly when it loads and keeps it until the next reload. A dark overlay
+helps keep text readable. With no photos, the home page keeps its solid
+background. Add the photos to Git and rebuild or deploy the site to publish them.
+
 ## Calendar
 
 The Events view uses the public Google Calendar configured in `scripts/sync-calendar.mjs`.
